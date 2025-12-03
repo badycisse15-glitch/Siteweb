@@ -1,0 +1,339 @@
+/* --- Variables pour Thèmes (Dark/Light Mode) --- */
+:root {
+    --bg-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #333;
+    --primary-color: #007bff; /* Bleu */
+    --primary-hover: #0056b3;
+    --secondary-bg: #f8f8f8;
+    --border-color: #eee;
+    --input-bg: #e9ecef;
+    --success-color: #28a745; /* Vert pour le PIN */
+}
+
+.dark-mode {
+    --bg-color: #1e1e2f;
+    --container-bg: #27293d;
+    --text-color: #e4e4e4;
+    --primary-color: #8c7ae6; /* Violet moderne */
+    --primary-hover: #6c5ce7;
+    --secondary-bg: #35364d;
+    --border-color: #4a4a5f;
+    --input-bg: #3e4153;
+    --success-color: #7bed9f;
+}
+
+/* --- Général --- */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s ease;
+}
+
+.container {
+    background: var(--container-bg);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 550px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+h2 {
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 20px;
+    font-size: 1.2em;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 25px 0;
+}
+
+/* --- Bouton Thème --- */
+#toggleTheme {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--secondary-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 1.1em;
+}
+
+#toggleTheme:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* --- Section Mot de Passe Complexe (Options) --- */
+.options {
+    background: var(--secondary-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    order: 2; /* Pour que le MDP complexe soit après le PIN sur desktop */
+}
+
+/* --- Section PIN --- */
+.pin-generator {
+    background: var(--secondary-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    order: 1;
+}
+
+.pin-generator h2 {
+    border-bottom: none;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* --- Affichage des Mots de Passe/PIN --- */
+
+.password-display {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+/* Champ de sortie général */
+#passwordOutput, #pinOutput {
+    flex-grow: 1;
+    padding: 15px;
+    font-size: 1.1em;
+    border: 2px solid var(--primary-color);
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Taille spécifique pour le PIN */
+#pinOutput {
+    font-size: 1.5em; 
+    text-align: center;
+}
+
+/* Boutons Copier */
+#copyButton, #copyPinButton {
+    padding: 15px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+#copyButton:hover, #copyPinButton:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Contrôles (Longueur, Checkboxes) --- */
+
+.option-group, .checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.option-group label, .checkbox-group label {
+    flex-grow: 1;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* Curseur de Longueur */
+.length-group {
+    gap: 10px;
+}
+#lengthRange, #pinLengthRange {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--border-color);
+    outline: none;
+}
+#lengthRange::-webkit-slider-thumb, #pinLengthRange::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+}
+.value-display {
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 25px;
+    text-align: right;
+}
+
+.checkbox-list {
+    margin-top: 15px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 15px;
+    transform: scale(1.3);
+    accent-color: var(--primary-color);
+}
+
+/* Boutons Générer */
+#generateButton, #generatePinButton {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#generateButton {
+    background-color: var(--primary-color);
+    font-size: 1.1em;
+}
+#generateButton:hover {
+    background-color: var(--primary-hover);
+}
+
+#generatePinButton {
+    background-color: var(--success-color);
+    font-size: 1em;
+    margin-top: 15px;
+}
+#generatePinButton:hover {
+    background-color: #1e7e34;
+}
+
+/* --- Indicateur de Force --- */
+.strength-meter-container {
+    height: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    overflow: hidden;
+    position: relative; /* Pour positionner le texte */
+}
+
+#strengthMeter {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out, background-color 0.5s ease;
+}
+
+#strengthText {
+    position: absolute;
+    right: 15px; 
+    font-weight: bold;
+    font-size: 0.9em;
+    color: var(--text-color);
+    transition: color 0.5s ease;
+}
+
+/* Le champ de mot de passe complexe se trouve en bas */
+.complex-display {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* --- Media Queries pour Mobiles --- */
+@media (max-width: 600px) {
+    
+    .container {
+        width: 95%;
+        margin: 15px auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    #toggleTheme {
+        position: static; 
+        margin-bottom: 15px;
+        float: right;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    /* Affichage Empilé pour les champs de sortie */
+    .password-display {
+        flex-direction: column;
+    }
+
+    #passwordOutput, #pinOutput {
+        border-radius: 8px;
+        border-right: 2px solid var(--primary-color); 
+        margin-bottom: 10px;
+        text-align: center;
+        padding: 12px;
+    }
+    
+    #copyButton, #copyPinButton {
+        width: 100%;
+        border-radius: 8px;
+        padding: 12px;
+    }
+    
+    /* Grille pour les checkboxes */
+    .checkbox-list {
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 5px;
+    }
+    
+    .checkbox-group label {
+        font-size: 0.9em;
+    }
+    
+    #strengthText {
+        right: 15px; 
+    }
+
+    #generateButton, #generatePinButton {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
